@@ -1,7 +1,7 @@
 // Innehållsfil för Shift. Texter kan redigeras här utan att röra koden.
 // Bygger på Learning Direction Canvas och Trim Tab Canvas (Dan Engström), uppdelad i trimförsök och kursavläsning.
 window.CONTENT = {
- "version": "prototyp v0.19",
+ "version": "prototyp v0.20",
  "titel": "Shift",
  "verktyg": "Dialogverktyg — Learning Curve Approach",
  "undertitel": "Från insikt till rörelse: små trimförsök som ger momentum",
@@ -42,8 +42,8 @@ window.CONTENT = {
  "skedeIntro": {
   "underlag": { "namn": "Underlag", "vad": "Ni läser in det som Sense och See har kommit fram till, eller beskriver kort vad som förändras och vad som håller tillbaka.", "varfor": "Försöken i Shift ska riktas mot det som faktiskt håller tillbaka er förmåga att ta emot förändringen. Utan underlag blir försöken allmänna goda idéer i stället för riktade steg.", "hur": "Läs in sparfilen från See; då följer resultaten från Sense med. Saknas See svarar ni på två korta frågor: vad behöver ni bli bättre på, och är det förmåga, mandat eller vilja som främst håller tillbaka?", "vem": "Den som håller i filen, gärna tillsammans med ledningsgruppen.", "leder": "Den svagaste axeln styr spelet i nästa steg och vilka lärandefrågor och försök som föreslås." },
   "spel": { "namn": "Förmågefällan", "vad": "Ni spelar åtta veckor där leveransen trycker på, och väljer varje vecka hur mycket tid som går till förbättring. Spelet är frivilligt.", "varfor": "Det vanligaste skälet till att förbättringsarbete dör är att vardagen tar tiden. Att jobba hårdare syns direkt, medan förmågan förfaller i det tysta. Spelet låter er känna den skillnaden innan ni planerar riktiga försök.", "hur": "Läs veckans händelse, titta på leveransen och energin, fatta veckans beslut och spela högst ett kort. Efter vecka åtta visas vad som hände under ytan, och ni avslutar med ett kort eftersamtal.", "vem": "Ledningsgruppen eller den grupp som ska göra försöken, vid en gemensam skärm. Någon håller i musen, alla diskuterar besluten.", "leder": "Spelet ger en hypotes som kan föras in i Learning Direction Canvas och i det första trimförsöket." },
-  "riktning": { "namn": "Learning Direction Canvas", "vad": "Ledningen formulerar en riktning för lärandet: var trycket är störst, hur redo ni är och två till tre lärandefrågor.", "varfor": "Medarbetare prövar nya arbetssätt när de förstår varför och vart det leder. Lärandefrågor ger riktning utan att låsa svaret, så att försöken kan lära er något ni inte redan vet.", "hur": "Läs tryck och beredskap, som är förifyllda. Välj bland de föreslagna frågorna eller skriv egna som börjar med Hur kan vi …? och rikta varje fråga mot en axel.", "vem": "Ledningsgruppen, ungefär en timme.", "leder": "Frågorna får en rubrik och ett stöd från ledningen i nästa steg, och varje fråga får sitt första trimförsök." },
-  "ram": { "namn": "Kommunikationsram och stöd", "vad": "Ni gör riktningen begriplig för alla och bestämmer vad ledningen bidrar med, särskilt vilket hinder som tas bort först.", "varfor": "Människor prövar och delar misslyckanden bara när det känns tryggt. Ledningens viktigaste bidrag är att ta bort det som stoppar försöken.", "hur": "Ge varje fråga en kort rubrik, skriv ett motto, utse en ansvarig och ett datum för gemensam återkoppling, och välj vad ledningen bidrar med.", "vem": "Ledningsgruppen.", "leder": "Riktningen kommuniceras, och de första trimförsöken planeras." },
+  "riktning": { "namn": "Learning Direction Canvas", "vad": "Ledningen formulerar en riktning för lärandet: var trycket är störst, hur redo ni är och två till tre lärandefrågor.", "varfor": "Medarbetare prövar nya arbetssätt när de förstår varför och vart det leder. Lärandefrågor ger riktning utan att låsa svaret, så att försöken kan lära er något ni inte redan vet.", "hur": "Läs tryck och beredskap, som är förifyllda. Välj bland de föreslagna frågorna eller skriv egna som börjar med Hur kan vi …? och rikta varje fråga mot en axel. Bestäm för varje fråga vad som är det första tecknet på värde och när det rimligen kan synas.", "vem": "Ledningsgruppen, ungefär en timme.", "leder": "Frågorna får en rubrik och ett stöd från ledningen i nästa steg, och varje fråga får sitt första trimförsök." },
+  "ram": { "namn": "Kommunikationsram och stöd", "vad": "Ni gör riktningen begriplig för alla och bestämmer vad ledningen bidrar med, särskilt vilket hinder som tas bort först.", "varfor": "Människor prövar och delar misslyckanden bara när det känns tryggt. Ledningens viktigaste bidrag är att ta bort det som stoppar försöken.", "hur": "Ge varje fråga en kort rubrik, skriv ett motto, utse en ansvarig och ett datum för gemensam återkoppling, och välj vad ledningen bidrar med. Bestäm hur mycket tid som är skyddad och vad som händer när leveransen släpar; det är villkoret för att försöken ska börja.", "vem": "Ledningsgruppen.", "leder": "Riktningen kommuniceras, och de första trimförsöken planeras." },
   "forsok": { "namn": "Trimförsök", "vad": "Ni planerar ett litet försök för en lärandefråga, som kan starta inom en vecka.", "varfor": "Små försök som blir av skapar rörelse och lärdomar. En tydlig plan med när, var och en förutsägelse gör att försöket faktiskt startar och att ni kan lära av utfallet.", "hur": "Beskriv vad som skaver, välj vilket slags försök som passar den svagaste axeln, skriv Om vi … så tror vi att …, sätt startdatum och plats, och skriv en förutsägelse och ett till tre enkla tecken.", "vem": "De medarbetare som gör försöket, gärna med stöd av en kontaktperson.", "leder": "Efter en till två veckor gör ni en kursavläsning av försöket." },
   "avlasning": { "namn": "Kursavläsning", "vad": "Ni följer upp ett trimförsök: vad hände, jämfört med förutsägelsen, och vad lärde ni er.", "varfor": "Organisationer med samma erfarenhet lär sig i olika takt. Skillnaden ligger i hur medvetet de reflekterar och hur långt lärdomarna når.", "hur": "Beskriv vad som hände, jämför med förutsägelsen, ange effekt och lärdomens väg, skatta om axeln på samma skala som tidigare och bestäm vad ni gör nu.", "vem": "De som gjorde försöket, gärna tillsammans med kontaktpersonen.", "leder": "Nästa lilla försök, som planeras direkt. Kursavläsningarna bildar er lärandekurva." },
   "oversikt": { "namn": "Översikt", "vad": "Här följer ni alla försök, ser er lärandekurva och rörelsen i mottagningsförmågan.", "varfor": "Lärande syns först när man ser flera försök i följd. Översikten visar om lärdomarna delas och förs in i arbetssätt, inte bara samlas.", "hur": "Öppna ett försök, gör kursavläsning när det är dags och planera nästa. Lägg gärna in datumen i kalendern.", "vem": "Den som håller i filen.", "leder": "Efter ungefär fyra veckor avslutar ni lärperioden tillsammans." },
@@ -253,7 +253,13 @@ window.CONTENT = {
    "jamn": "Hur kan vi komma igång med att {behov}{nar}?"
   },
   "narMall": ", med tanke på ”{kollision}”",
-  "behovMall": "stärka {formaga}"
+  "behovMall": "stärka {formaga}",
+  "varde": "Första tecknet på värde: vad märker ni först när det börjar ge något?",
+  "vardePh": "Till exempel: en anbudskalkyl tar en dag i stället för tre",
+  "vardeTid": "När kan det rimligen synas?",
+  "vardeTider": ["Inom lärperioden, cirka fyra veckor", "Inom tre månader", "Inom sex månader", "Senare än så"],
+  "vardeSvacka": "Värdet syns troligen inte under lärperioden. Räkna med att det kan se sämre ut innan det blir bättre, och döm inte försöken efter det första utfallet.",
+  "vardeSaknas": "Beskriv det första tecknet på värde och när det rimligen kan synas för varje lärandefråga."
  },
  "ram": {
   "rubrik": "Kommunikationsram och stöd",
@@ -266,7 +272,20 @@ window.CONTENT = {
   "stodRubrik": "Det här bidrar ledningen med",
   "stod": ["Tid för små försök", "Resurser eller budget", "En kontaktperson som hjälper till", "En plats att dela lärdomar", "Ett tydligt ja till att pröva"],
   "hinder": "Vilket hinder tar ledningen bort först?",
-  "hinderHjalp": "Människor prövar och delar misslyckanden bara när det känns tryggt att göra det. Det är ledningens viktigaste bidrag."
+  "hinderHjalp": "Människor prövar och delar misslyckanden bara när det känns tryggt att göra det. Det är ledningens viktigaste bidrag.",
+  "tid": {
+   "rubrik": "Skyddad tid: ledningens villkor innan försöken börjar",
+   "text": "Försök dör oftast inte för att de misslyckas, utan för att leveransen tar tillbaka tiden. Bestäm därför nu, innan något har hänt, hur mycket tid som är skyddad och vad som gäller när leveransen släpar.",
+   "timmarFraga": "Hur många timmar i veckan skyddar ledningen för försöken?",
+   "timmar": [2, 4, 8, 12],
+   "timmarEnhet": "timmar",
+   "slaparFraga": "Vad händer med tiden när leveransen släpar?",
+   "slapar": ["Tiden står kvar", "Tiden flyttas till veckan efter", "Tiden tas tillbaka"],
+   "slaparText": ["Det är det som skyddar förmågan. Det kommer att kännas fel en vecka då leveransen släpar, och det är just då beslutet gör nytta.", "Det håller tiden vid liv, men bara om veckan efter verkligen blir av. Följ upp att den inte skjuts igen.", "Det är så förmågefällan uppstår: leveransen går först varje vecka, och förmågan förfaller i det tysta. Pröva gärna spelet Förmågefällan innan ni bestämmer er."],
+   "franSpelet": "Ni lade i snitt omkring {h} timmar i veckan på förbättring.",
+   "anvand": "Använd {h} timmar",
+   "saknas": "Bestäm hur många timmar som är skyddade och vad som händer när leveransen släpar."
+  }
  },
  "forsok": {
   "rubrik": "Trimförsök",
@@ -309,6 +328,8 @@ window.CONTENT = {
   "vagRubrik": "Lärdomens väg: hur långt har lärdomen nått?",
   "vagText": "En lärdom stannar i organisationen först när den har delats och förts in i ett arbetssätt.",
   "vagar": ["Stannar hos oss som gjorde försöket", "Har delats med kollegor eller i teamet", "Har förts in i en rutin, mall, checklista eller ett beslut"],
+  "vardeRubrik": "Har det första tecknet på värde synts?",
+  "vardeLagen": ["Nej, inte än", "Antydningar", "Ja, det syns"],
   "rorelseRubrik": "Har mottagningsförmågan rört sig?",
   "rorelseFraga": "Hur starkt är {axel} nu, för det här lärandet?",
   "rorelseText": "Ta ställning till påståendet på samma skala som i See, så går före och efter att jämföra.",
@@ -349,6 +370,11 @@ window.CONTENT = {
   "ny": "Starta nästa lärperiod"
  },
  "rapport": {
+  "tidRad": "Ledningen skyddar {h} timmar i veckan för försöken; när leveransen släpar gäller: {slapar}.",
+  "vardeRad": "Första tecknet på värde: {varde}, väntat {tid}. Senaste bedömning: {lage}.",
+  "vardeEjBedomt": "inte bedömt än",
+  "forslagTid": "Skydda tiden för försöken",
+  "forslagTidText": "Ledningen har bestämt att tiden tas tillbaka när leveransen släpar. Det är så förmågefällan uppstår. Pröva att låta tiden stå kvar under nästa lärperiod.",
   "rubrik": "Rapport",
   "inledning": "{org} har satt en riktning för lärandet med {n} lärandefrågor och gjort {f} trimförsök, varav {a} har följts upp med kursavläsning.",
   "inledningKedja": "Riktningen bygger på {kalla}.",

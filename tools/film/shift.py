@@ -26,9 +26,13 @@ async def main():
         await nxt(pg)                      # -> riktning
         await pg.click('[data-act=addfraga][data-i="0"]')
         if await pg.locator('[data-act=addfraga][data-i="0"]').count(): await pg.click('[data-act=addfraga][data-i="0"]')
+        for i in range(await pg.evaluate('window.__shift.state().fragor.length')):
+            await pg.fill(f'[data-path="fragor.{i}.varde"]', 'Ett anbud tar en dag i stället för tre')
+            await pg.click(f'[data-qvtid="1"][data-i="{i}"]')
         await shot(pg, OUT + 'shift-riktning.png')
         await nxt(pg)                      # -> ram
         await pg.click('[data-act=spelhinder]'); await pg.fill('[data-path="ram.motto"]', 'Små steg, varje vecka'); await pg.fill('[data-path="ram.ansvarig"]', 'Maud')
+        await pg.locator('.seg [data-rtid="4"]').click(); await pg.click('[data-rslap="0"]')
         await nxt(pg)
         while (await pg.evaluate('window.__shift.state().steg')).startswith('plan-'):
             st = await pg.evaluate('window.__shift.state().steg'); i = await pg.evaluate("s => window.__shift.state().forsok.findIndex(f => 'plan-'+f.fraga === s)", st)
@@ -50,7 +54,7 @@ async def main():
         await pg.fill('[data-path="forsok.0.av.overraskade"]', 'Hur lite som behövde ändras')
         await pg.locator('[data-eff]').nth(0).click(); await pg.locator('[data-eff]').nth(1).click()
         await pg.fill('[data-path="forsok.0.av.vilka"]', 'Kunden fick ett bättre underlag')
-        await pg.click('[data-avag="1"]'); await pg.click('[data-anu="4"]'); await pg.click('[data-abes="fortsatt"]')
+        await pg.click('[data-avag="1"]'); await pg.click('[data-anu="4"]'); await pg.click('[data-abes="fortsatt"]'); await pg.click('[data-avarde="1"]')
         await pg.fill('[data-path="forsok.0.av.nasta"]', 'Skriv ner arbetssättet som en checklista och pröva den i nästa projekt.')
         await shot(pg, OUT + 'shift-avlasning.png')
         await pg.evaluate("window.__shift.go('rapport')")

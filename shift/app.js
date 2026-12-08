@@ -16,7 +16,7 @@
     return { app: 'shift', format: 1, version: C.version, skapad: new Date().toISOString(), andrad: null, nextId: 1,
       meta: { foretag: '', datum: today(), typ: 'grupp', namn: '' }, kedja: {},
       eget: { utmaning: '', behov: [{ id: 'b1', text: '', axel: null, niva: null }] },
-      fragor: [], ram: { motto: '', ansvarig: '', datum: '', stod: [], hinder: '', rubriker: {} },
+      fragor: [], ram: { motto: '', ansvarig: '', datum: '', stod: [], hinder: '', rubriker: {}, tid: null, slapar: null },
       forsok: [], period: { monster: '', fragaVal: {}, skala: '', hinder: '', nasta: '', avslutad: false }, parkering: '' };
   }
   function load() { try { var s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
@@ -116,6 +116,10 @@
     if (today() >= f.nar) return 'pagar';
     return 'planerat';
   }
+  /* Första tecknet på värde per lärandefråga, och ledningens skyddade tid (villkor före försöken). */
+  function vardeKlar(q) { return !!(q.varde || '').trim() && typeof q.vardeTid === 'number'; }
+  function tidKlar() { return typeof state.ram.tid === 'number' && typeof state.ram.slapar === 'number'; }
+  function vardeSenast(q) { var av = avlasta().filter(function (f) { return f.fraga === q.id && typeof f.av.varde === 'number'; }); return av.length ? av[av.length - 1].av.varde : null; }
   function avlasta() { return state.forsok.filter(avKlar).sort(function (a, b) { return (a.av.datum || '').localeCompare(b.av.datum || ''); }); }
   function rorelse(q) {
     var av = forsokFor(q.id).filter(avKlar), sist = av[av.length - 1];
@@ -133,7 +137,8 @@
   function canNext(st) {
     st = st || view.step;
     if (st === 'underlag') return behovLista().length > 0 && kollisioner().length > 0;
-    if (st === 'riktning') return state.fragor.length >= 1 && state.fragor.length <= 3 && state.fragor.every(function (q) { return q.text.trim(); });
+    if (st === 'riktning') return state.fragor.length >= 1 && state.fragor.length <= 3 && state.fragor.every(function (q) { return q.text.trim() && vardeKlar(q); });
+    if (st === 'ram') return tidKlar();
     if (/^plan-/.test(st)) return forsokKlar(firstForsok(st.slice(5)));
     if (/^f-/.test(st)) return forsokKlar(forsok(st.slice(2)));
     if (/^a-/.test(st)) return avKlar(forsok(st.slice(2)));
@@ -142,7 +147,8 @@
   function saknas(st) {
     st = st || view.step; var m = [];
     if (st === 'underlag') { if (!kollisioner().length) m.push('Beskriv förändringen eller utmaningen.'); if (!behovLista().length) m.push('Ange minst ett behov med vad som håller tillbaka och hur starkt det är i dag.'); }
-    if (st === 'riktning') { if (!state.fragor.length) m.push('Välj eller skriv minst en lärandefråga.'); else if (state.fragor.some(function (q) { return !q.text.trim(); })) m.push('Skriv text i alla lärandefrågor.'); }
+    if (st === 'riktning') { if (!state.fragor.length) m.push('Välj eller skriv minst en lärandefråga.'); else if (state.fragor.some(function (q) { return !q.text.trim(); })) m.push('Skriv text i alla lärandefrågor.'); else if (state.fragor.some(function (q) { return !vardeKlar(q); })) m.push(C.riktning.vardeSaknas); }
+    if (st === 'ram' && !tidKlar()) m.push(C.ram.tid.saknas);
     if (/^(plan|f)-/.test(st)) {
       var f = /^plan-/.test(st) ? firstForsok(st.slice(5)) : forsok(st.slice(2)), F = [];
       if (f) { if (!f.titel.trim()) F.push('namn'); if (!f.om.trim()) F.push('vad ni prövar (Om vi …)'); if (!f.tror.trim()) F.push('vad ni tror ska hända'); if (!f.nar) F.push('startdatum'); if (!f.forutsagelse.trim()) F.push('förutsägelse'); }
@@ -253,7 +259,9 @@
       h += '<div class="card koll"><div class="koll-head"><span class="kollnr q">' + (i + 1) + '</span><span class="lbl" style="margin:0">' + esc(R.fragaEtikett) + '</span><button class="del" data-act="delfraga" data-i="' + i + '" aria-label="Ta bort">×</button></div>' +
         '<textarea data-path="fragor.' + i + '.text" rows="2">' + esc(q.text) + '</textarea>' +
         '<span class="lbl">' + esc(R.riktadMot) + '</span>' + (bl.length > 1 ? seg('data-qkalla', function (k) { return bl[k].id; }, bl.map(function (b) { return short(b.namn, 40); }), q.kalla, ' data-i="' + i + '"') : '<p class="small" style="margin:4px 0 8px">' + esc(bl[0] ? bl[0].namn : '') + '</p>') +
-        seg('data-qaxel', function (k) { return AX[k]; }, AX.map(function (a) { return C.axlar[a].namn; }), q.axel, ' data-i="' + i + '"') + '</div>';
+        seg('data-qaxel', function (k) { return AX[k]; }, AX.map(function (a) { return C.axlar[a].namn; }), q.axel, ' data-i="' + i + '"') +
+        field(R.varde, 'fragor.' + i + '.varde', q.varde || '', { ph: R.vardePh, style: 'margin:10px 0 6px' }) + '<span class="lbl">' + esc(R.vardeTid) + '</span>' + seg('data-qvtid', function (k) { return k; }, R.vardeTider, q.vardeTid, ' data-i="' + i + '"') +
+        (q.vardeTid >= 1 ? '<p class="note small" style="margin:0">' + esc(R.vardeSvacka) + '</p>' : '') + '</div>';
     });
     if (state.fragor.length < 3) h += '<button class="btn ghost" data-act="addfraga">' + esc(R.egen) + '</button>';
     return h;
@@ -264,6 +272,13 @@
     state.fragor.forEach(function (q, i) {
       h += '<div class="card tight"><p class="small muted" style="margin-bottom:8px">' + esc(q.text) + '</p><div class="two">' + field(R.rubrikEtikett, 'fragor.' + i + '.rubrik', q.rubrik) + field(R.viLar, 'fragor.' + i + '.vi', q.vi) + '</div></div>';
     });
+    var Tt = R.tid, hs = spelKlart() ? spelTimmar() : null;
+    h += '<div class="card"><h3 style="margin-top:0">' + esc(Tt.rubrik) + '</h3><p class="small muted">' + esc(Tt.text) + '</p>';
+    if (hs) h += '<p class="note small">' + LCA.kalla(C.spel.hypotes.franSpelet) + esc(fill(Tt.franSpelet, { h: hs })) + ' <button class="btn ghost small-btn" data-rtid="' + hs + '">' + esc(fill(Tt.anvand, { h: hs })) + '</button></p>';
+    h += '<span class="lbl">' + esc(Tt.timmarFraga) + '</span>' + seg('data-rtid', function (k) { return Tt.timmar[k]; }, Tt.timmar.map(function (x) { return x + ' ' + Tt.timmarEnhet; }), state.ram.tid);
+    h += '<span class="lbl">' + esc(Tt.slaparFraga) + '</span>' + seg('data-rslap', function (k) { return k; }, Tt.slapar, state.ram.slapar);
+    if (typeof state.ram.slapar === 'number') h += '<p class="' + (state.ram.slapar === 2 ? 'note weak' : 'note') + ' small" style="margin:0">' + esc(Tt.slaparText[state.ram.slapar]) + (state.ram.slapar === 2 ? ' <a href="../formagefallan/" target="_blank" rel="noopener">' + esc(C.spel.namn) + ' →</a>' : '') + '</p>';
+    h += '</div>';
     h += '<div class="card">' + field(R.motto, 'ram.motto', state.ram.motto) + '<div class="two">' + field(R.ansvarig, 'ram.ansvarig', state.ram.ansvarig) + field(R.datum, 'ram.datum', state.ram.datum, { type: 'date' }) + '</div>';
     h += '<span class="lbl">' + esc(R.stodRubrik) + '</span><div class="chips">' + R.stod.map(function (s) { var on = state.ram.stod.indexOf(s) >= 0; return '<button class="chip' + (on ? ' on' : '') + '" data-stod="' + esc(s) + '" aria-pressed="' + on + '">' + (on ? '✓ ' : '+ ') + esc(s) + '</button>'; }).join('') + '</div>';
     h += spelFranHTML('hinder') + field(R.hinder, 'ram.hinder', state.ram.hinder, { area: true, style: 'margin:0' }) + '<p class="hint" style="margin-top:6px">' + esc(R.hinderHjalp) + '</p></div>';
@@ -295,6 +310,7 @@
     h += '<div class="card">' + field(A.hande, p + 'hande', a.hande, { area: true, rows: 3 }) + '<span class="lbl">' + esc(A.jamfort) + '</span>' + seg('data-ajam', function (k) { return k; }, A.jamforelser, a.jamfort);
     h += '<div class="two" style="margin-top:12px">' + field(A.bast, p + 'bast', a.bast, { area: true }) + field(A.overraskade, p + 'overraskade', a.overraskade, { area: true }) + '</div>';
     h += '<span class="lbl">' + esc(A.effektRubrik) + '</span><div class="chips">' + A.effekter.map(function (e) { var on = a.effekter.indexOf(e) >= 0; return '<button class="chip' + (on ? ' on' : '') + '" data-eff="' + esc(e) + '" aria-pressed="' + on + '">' + (on ? '✓ ' : '') + esc(e) + '</button>'; }).join('') + '</div>' + field(A.vilka, p + 'vilka', a.vilka) + '</div>';
+    if (q && (q.varde || '').trim()) h += '<div class="card"><h3 style="margin-top:0">' + esc(A.vardeRubrik) + '</h3><p class="small muted">' + esc(q.varde) + ' <span class="muted">(' + esc(C.riktning.vardeTider[q.vardeTid] ? lc(C.riktning.vardeTider[q.vardeTid]) : '') + ')</span></p>' + seg('data-avarde', function (k) { return k; }, A.vardeLagen, a.varde) + '</div>';
     h += '<div class="card"><h3 style="margin-top:0">' + esc(A.vagRubrik) + '</h3><p class="small muted">' + esc(A.vagText) + '</p><div class="decisions">' + A.vagar.map(function (v, k) { return '<button class="choice" data-avag="' + k + '" aria-pressed="' + (a.vag === k) + '"><span><b>' + esc(v) + '</b></span></button>'; }).join('') + '</div></div>';
     var ax = q ? q.axel : f.typ;
     /* Med underlag från See: samma slags påstående och skala som där, så att före och efter mäts på samma sätt. Utan See används gruppens egen skala från underlaget. */
@@ -531,6 +547,7 @@
     var R = C.rapport, org = state.meta.foretag || 'Organisationen', av = avlasta(), sam = [], analys = [], forslag = [];
     var kalla = []; if (sense()) kalla.push(R.kedjaSense); if (see()) kalla.push(R.kedjaSee); tillampningar().forEach(function (t) { kalla.push(fill(R.kedjaTillampning, { namn: lc(t.namn) })); }); if (!see()) kalla.push(R.kedjaEgen);
     sam.push(fill(R.inledning, { org: org, n: state.fragor.length, f: state.forsok.length, a: av.length }) + ' ' + fill(R.inledningKedja, { kalla: lista(kalla) }));
+    if (tidKlar()) sam.push(fill(R.tidRad, { h: state.ram.tid, slapar: lc(C.ram.tid.slapar[state.ram.slapar]) }));
     if (av.length) {
       var c = [0, 0, 0, 0]; av.forEach(function (f) { c[f.av.jamfort]++; });
       sam.push(fill(R.utfall, { battre: c[0], a: av.length, som: c[1], samre: c[2] }));
@@ -540,6 +557,7 @@
       var r = rorelse(q), b = behov(q.kalla), fl = forsokFor(q.id), n = fl.filter(avKlar).length;
       var t = 'Riktad mot ' + lc(axNamn(q.axel)) + (b ? ' för ' + lc(b.namn) : '') + '. ' + fl.length + ' försök, ' + n + ' avlästa.';
       if (r.efter != null && r.fore != null) { mats++; if (r.efter > r.fore) upp++; else ned++; t += ' ' + fill(R.rorelse, { fraga: 'Mottagningsförmågan', axel: axNamn(q.axel), fore: fmt(r.fore), efter: fmt(r.efter) }).replace(/^Mottagningsförmågan: /, ''); }
+      if ((q.varde || '').trim()) { var vs = vardeSenast(q); t += ' ' + fill(R.vardeRad, { varde: q.varde.trim().replace(/[.]$/, ''), tid: lc(C.riktning.vardeTider[q.vardeTid] || ''), lage: vs == null ? R.vardeEjBedomt : lc(C.avlasning.vardeLagen[vs]) }); }
       analys.push({ titel: (i + 1) + '. ' + q.text, text: t });
     });
     if (av.length) {
@@ -557,12 +575,14 @@
     if (sk.length || state.period.skala.trim()) forslag.push({ titel: R.forslagSkala, text: (sk.length ? lista(sk) + '. ' : '') + state.period.skala.trim() });
     var hinder = (state.period.hinder || state.ram.hinder || '').trim();
     if (hinder) forslag.push({ titel: R.forslagHinder, text: hinder });
+    if (state.ram.slapar === 2) forslag.push({ titel: R.forslagTid, text: R.forslagTidText });
     if (!state.period.avslutad) forslag.push({ titel: R.forslagPeriod, text: R.forslagPeriodText });
     return { sammanfattning: sam, analys: analys, forslag: forslag };
   }
   function lamnar() {
     return {
-      riktning: state.fragor.map(function (q) { var r = rorelse(q), b = behov(q.kalla); return { fraga: q.text, rubrik: q.rubrik, vi: q.vi, behov: b ? b.namn : '', axel: q.axel, kollision: q.kollision, fore: r.fore, efter: r.efter }; }),
+      riktning: state.fragor.map(function (q) { var r = rorelse(q), b = behov(q.kalla), vs = vardeSenast(q); return { fraga: q.text, rubrik: q.rubrik, vi: q.vi, behov: b ? b.namn : '', axel: q.axel, kollision: q.kollision, fore: r.fore, efter: r.efter, varde: (q.varde || '').trim(), vardeTid: C.riktning.vardeTider[q.vardeTid] || '', vardeSynts: vs == null ? '' : C.avlasning.vardeLagen[vs] }; }),
+      skyddadTid: tidKlar() ? { timmar: state.ram.tid, narSlapar: C.ram.tid.slapar[state.ram.slapar] } : null,
       forsok: state.forsok.map(function (f) { var q = fraga(f.fraga); return { titel: f.titel, fraga: q ? q.text : '', typ: f.typ, hypotes: 'Om vi ' + f.om + ' så tror vi att ' + f.tror, forutsagelse: f.forutsagelse, start: f.nar, status: status(f),
         jamfort: f.av && f.av.jamfort != null ? C.avlasning.jamforelser[f.av.jamfort] : null, beslut: f.av ? f.av.beslut : null, vag: f.av ? f.av.vag : null, effekter: f.av ? f.av.effekter : [], axelEfter: f.av ? f.av.axelNu : null, nasta: f.av ? f.av.nasta : '', fortsatt: state.forsok.some(function (x) { return x.fore === f.id; }) }; }),
       rorelse: state.fragor.map(function (q) { var r = rorelse(q), b = behov(q.kalla); return { fraga: q.text, behov: b ? b.namn : '', axel: q.axel, fore: r.fore, efter: r.efter }; }),
@@ -589,8 +609,8 @@
     h += LCA.reportBlock(rapportBlock());
     if (avlasta().length) h += '<h3>' + esc(C.oversikt.kurvaRubrik) + '</h3><div class="card tight chartcard"><div class="chart">' + kurvaSVG() + '</div>' + kurvaLegend() + '</div><h3>' + esc(C.oversikt.rorelseRubrik) + '</h3><div class="card tight">' + rorelseHTML() + '</div>';
     h += '<h3>Learning Direction Canvas</h3><div class="canvas"><div class="card tight"><div class="eyebrow">' + esc(C.riktning.falt1) + '</div>' + tryckHTML() + '</div><div class="card tight"><div class="eyebrow">' + esc(C.riktning.falt2) + '</div>' + beredskapHTML() + '</div></div>';
-    h += '<div class="card tight"><div class="eyebrow">' + esc(C.riktning.falt3) + '</div><ol class="small">' + state.fragor.map(function (q) { return '<li><b>' + esc(q.text) + '</b>' + (q.rubrik || q.vi ? '<br>' + esc(q.rubrik) + (q.vi ? ': ' + esc(lc(viText(q.vi))) : '') : '') + '</li>'; }).join('') + '</ol>' +
-      (state.ram.motto ? '<p class="small"><b>Motto:</b> ' + esc(state.ram.motto) + '</p>' : '') + '<p class="small" style="margin:0">' + (state.ram.ansvarig ? '<b>Ansvarig:</b> ' + esc(state.ram.ansvarig) + ' · ' : '') + (state.ram.datum ? '<b>Återkoppling:</b> ' + esc(state.ram.datum) + ' · ' : '') + (state.ram.stod.length ? '<b>Stöd:</b> ' + esc(state.ram.stod.join(', ').toLowerCase()) : '') + '</p></div>';
+    h += '<div class="card tight"><div class="eyebrow">' + esc(C.riktning.falt3) + '</div><ol class="small">' + state.fragor.map(function (q) { return '<li><b>' + esc(q.text) + '</b>' + (q.rubrik || q.vi ? '<br>' + esc(q.rubrik) + (q.vi ? ': ' + esc(lc(viText(q.vi))) : '') : '') + ((q.varde || '').trim() ? '<br><span class="muted">Första tecknet på värde: ' + esc(q.varde) + ' (' + esc(lc(C.riktning.vardeTider[q.vardeTid] || '')) + ')</span>' : '') + '</li>'; }).join('') + '</ol>' +
+      (state.ram.motto ? '<p class="small"><b>Motto:</b> ' + esc(state.ram.motto) + '</p>' : '') + '<p class="small" style="margin:0">' + (state.ram.ansvarig ? '<b>Ansvarig:</b> ' + esc(state.ram.ansvarig) + ' · ' : '') + (state.ram.datum ? '<b>Återkoppling:</b> ' + esc(state.ram.datum) + ' · ' : '') + (tidKlar() ? '<b>Skyddad tid:</b> ' + state.ram.tid + ' timmar i veckan, ' + esc(lc(C.ram.tid.slapar[state.ram.slapar])) + ' · ' : '') + (state.ram.stod.length ? '<b>Stöd:</b> ' + esc(state.ram.stod.join(', ').toLowerCase()) : '') + '</p></div>';
     var spr2 = spelRapport();
     if (spr2) h += '<h3>' + esc(C.spel.namn) + '</h3>' + spelDiagram() + '<div class="card tight"><p class="small">' + esc(spr2.text) + '</p><p class="small"><b>' + esc(C.spel.hypotes.rubrik) + ':</b> ' + esc(spr2.hypotes) + '</p>' + C.spel.samtal.fragor.map(function (q, i) { var a = (spel().samtal[i] || '').trim(); return a ? '<p class="small" style="margin-bottom:4px"><b>' + esc(q) + '</b><br>' + esc(a) + '</p>' : ''; }).join('') + '</div>';
     h += '<h3>Trimförsök och kursavläsningar</h3>' + state.forsok.map(forsokDetalj).join('');
@@ -685,10 +705,14 @@
     if (t.hasAttribute('data-bniva')) { state.eget.behov[+d('data-i')].niva = +d('data-bniva'); save(); rerender(); return; }
     if (t.hasAttribute('data-qkalla')) { var qq = state.fragor[+d('data-i')], b = behov(d('data-qkalla')); qq.kalla = b.id; qq.axel = b.axel; qq.fore = b.fore; save(); rerender(); return; }
     if (t.hasAttribute('data-qaxel')) { var q2 = state.fragor[+d('data-i')], b2 = behov(q2.kalla); q2.axel = d('data-qaxel'); q2.fore = b2 && b2.axlar && b2.axlar[q2.axel] != null ? Math.round(b2.axlar[q2.axel] * 10) / 10 : (b2 && b2.axel === q2.axel ? b2.fore : q2.fore); save(); rerender(); return; }
+    if (t.hasAttribute('data-qvtid')) { state.fragor[+d('data-i')].vardeTid = +d('data-qvtid'); save(); rerender(); refreshNext(); return; }
+    if (t.hasAttribute('data-rtid')) { state.ram.tid = +d('data-rtid'); save(); rerender(); refreshNext(); return; }
+    if (t.hasAttribute('data-rslap')) { state.ram.slapar = +d('data-rslap'); save(); rerender(); refreshNext(); return; }
     if (t.hasAttribute('data-stod')) { var s = d('data-stod'), a = state.ram.stod; if (a.indexOf(s) >= 0) a.splice(a.indexOf(s), 1); else a.push(s); save(); rerender(); return; }
     if (t.hasAttribute('data-ftyp')) { curForsok().typ = d('data-ftyp'); save(); rerender(); return; }
     if (t.hasAttribute('data-flangd')) { curForsok().langd = +d('data-flangd'); save(); rerender(); return; }
     var av = /^a-/.test(view.step) ? forsok(view.step.slice(2)).av : null;
+    if (av && t.hasAttribute('data-avarde')) { av.varde = +d('data-avarde'); save(); rerender(); return; }
     if (av && t.hasAttribute('data-ajam')) { av.jamfort = +d('data-ajam'); save(); rerender(); return; }
     if (av && t.hasAttribute('data-eff')) { var ef = d('data-eff'); if (av.effekter.indexOf(ef) >= 0) av.effekter.splice(av.effekter.indexOf(ef), 1); else av.effekter.push(ef); save(); rerender(); return; }
     if (av && t.hasAttribute('data-avag')) { av.vag = +d('data-avag'); save(); rerender(); return; }

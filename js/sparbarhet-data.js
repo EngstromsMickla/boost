@@ -416,6 +416,26 @@ window.SPAR = {
    "kod": "shift/spel.js: monster(); shift/app.js: spelHypotes()"
   },
   {
+   "id": "SHI-12",
+   "modul": "Shift",
+   "steg": "Kommunikationsram och stöd",
+   "regel": "Villkor innan försöken börjar: ledningen bestämmer hur många timmar i veckan som är skyddade (2, 4, 8 eller 12) och vad som händer när leveransen släpar (tiden står kvar, flyttas till veckan efter eller tas tillbaka). Utan båda svaren går det inte att gå vidare till trimförsöken. Har gruppen spelat Förmågefällan föreslås spelets snitt av förbättringstiden. Väljer ledningen att tiden tas tillbaka visas en varning, och rapporten föreslår att tiden får stå kvar under nästa lärperiod.",
+   "param": "2 / 4 / 8 / 12 timmar; tre svar om leveransen",
+   "grund": "Repenning & Sterman 2001; 2002 (förbättringstid som tas tillbaka när leveransen släpar är förmågefällans mekanism)",
+   "typ": "Forskningsgrundad",
+   "kod": "shift/app.js: tidKlar(), renderRam(), rapportBlock()"
+  },
+  {
+   "id": "SHI-13",
+   "modul": "Shift",
+   "steg": "Learning Direction Canvas och kursavläsning",
+   "regel": "Varje lärandefråga får ett första tecken på värde (vad man märker först) och när det rimligen kan synas (inom lärperioden, tre månader, sex månader eller senare). Båda krävs för att gå vidare. Är tiden senare än lärperioden visas att det kan bli sämre före bättre. I kursavläsningen bedöms om tecknet har synts (nej, antydningar, ja); den senaste bedömningen per fråga följer med till rapporten och sparfilen.",
+   "param": "4 tidslägen; 3 bedömningar",
+   "grund": "Repenning & Sterman 2001 (sämre före bättre, förbättring syns sent); Amabile & Kramer 2011 (synliga framsteg håller engagemanget uppe); valet av tidslägen är ett designval",
+   "typ": "Designval",
+   "kod": "shift/app.js: vardeKlar(), vardeSenast(), renderRiktning(), renderAvlasning()"
+  },
+  {
    "id": "SLU-1",
    "modul": "Slutsidan",
    "steg": "Villkor",
@@ -507,7 +527,7 @@ window.SPAR = {
   }
  ],
  "anvandning": {
-  "Repenning": "Förmågefällan, modellen och mönstren (SHI-8 till SHI-10)",
+  "Repenning": "Förmågefällan, modellen och mönstren (SHI-8 till SHI-10); skyddad tid och första tecknet på värde (SHI-12, SHI-13)",
   "Sterman, J. D. (1989)": "Spel som simulator för ledare (SHI-8, SHI-10)",
   "Augsdorfer": "Vid sidan av i spelet (SHI-9)",
   "Criscuolo": "Vid sidan av i spelet (SHI-9)",
@@ -550,7 +570,7 @@ window.SPAR = {
   "Hiltunen": "Signal (begrepp)",
   "Voros": "Framsynsprocessen",
   "Weick": "Små vinster (SHI-5)",
-  "Amabile": "Upplevda framsteg (SHI-5)",
+  "Amabile": "Upplevda framsteg (SHI-5); första tecknet på värde (SHI-13)",
   "Berwick": "Mått för lärande (SHI-4)",
   "Baum": "Inkuransrisk (Utvalda tillämpningar)",
   "Pourebrahimi": "Inkuransens typer (Utvalda tillämpningar)",
@@ -582,6 +602,14 @@ window.SPAR = {
   "Vera": "Förmågan strategiskt ledarskap för förnyelse (See)"
  },
  "logg": [
+  {
+   "version": "prototyp v0.20",
+   "datum": "2026-12-08",
+   "text": [
+    "Skyddad tid som villkor i Shift: innan trimförsöken börjar bestämmer ledningen hur många timmar i veckan som är skyddade och vad som händer när leveransen släpar. Ny regel SHI-12.",
+    "Första tecknet på värde i Learning Direction Canvas: för varje lärandefråga bestämmer gruppen vad som räknas som det första tecknet på värde och när det rimligen kan synas, och i kursavläsningen bedöms om det har synts. Ny regel SHI-13."
+   ]
+  },
   {
    "version": "prototyp v0.19",
    "datum": "2026-12-08",

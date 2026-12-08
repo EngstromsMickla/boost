@@ -1,6 +1,6 @@
 // Innehållsfil för Förmågefällan som egen sida. Spelets texter, händelser och kort ligger i C.spel i shift/content.js, så att spelet är detsamma här och i Shift.
 window.FFC = {
- "version": "prototyp v0.19",
+ "version": "prototyp v0.20",
  "verktyg": "Dialogverktyg — Learning Curve Approach",
  "upphov": "© Engströms Mickla AB 2026. Utvecklat i samverkan med Smart Built Environment, delfinansierat av Formas.",
  "eyebrow": "Ett spel om förmågefällan",
