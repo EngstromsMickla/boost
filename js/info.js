@@ -1,6 +1,6 @@
 // Innehållsfil för sidorna Begrepp och Om metoden. Texter kan redigeras här utan att röra koden.
 window.INFO = {
- "version": "prototyp v0.18",
+ "version": "prototyp v0.19",
  "verktyg": "Dialogverktyg — Learning Curve Approach",
  "upphov": "© Engströms Mickla AB 2026. Utvecklat i samverkan med Smart Built Environment, delfinansierat av Formas.",
  "lankBegrepp": "Begrepp",
@@ -220,7 +220,6 @@ window.INFO = {
    "Lempert, R. J., Popper, S. W. & Bankes, S. C. (2003). Shaping the Next One Hundred Years: New Methods for Quantitative, Long-Term Policy Analysis. RAND.",
    "Leonard-Barton, D. (1992). Core capabilities and core rigidities: A paradox in managing new product development. Strategic Management Journal, 13(S1), 111-125.",
    "Lepak, D. P. & Snell, S. A. (1999). The human resource architecture: Toward a theory of human capital allocation and development. Academy of Management Review, 24(1), 31-48.",
-   "Levitt, B. & March, J. G. (1988). Organizational learning. Annual Review of Sociology, 14, 319-340.",
    "Mainemelis, C. (2010). Stealing fire: Creative deviance in the evolution of new ideas. Academy of Management Review, 35(4), 558-578.",
    "March, J. G. (1991). Exploration and exploitation in organizational learning. Organization Science, 2(1), 71-87.",
    "Marín-García, J. A. & Martínez Tomás, J. (2016). Deconstructing AMO framework: A systematic review. Intangible Capital, 12(4), 1040-1087.",

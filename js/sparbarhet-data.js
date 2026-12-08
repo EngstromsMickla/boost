@@ -574,7 +574,6 @@ window.SPAR = {
   "Herscovitch": "Förmågorna förankring och förändringsledning (See)",
   "Katz": "Förmågan omvärldsbevakning: motstånd mot kunskap utifrån (See)",
   "Lepak": "Förmågan kompetensförsörjning (See)",
-  "Levitt": "Kompetensfällan (See, ambidexteritet)",
   "March, J. G.": "Förmågan strategisk ambidexteritet (See)",
   "OECD": "Lärandeindex som ovägt medelvärde (SEE-1)",
   "O'Reilly": "Förmågan strategisk ambidexteritet (See)",
@@ -583,6 +582,13 @@ window.SPAR = {
   "Vera": "Förmågan strategiskt ledarskap för förnyelse (See)"
  },
  "logg": [
+  {
+   "version": "prototyp v0.19",
+   "datum": "2026-12-08",
+   "text": [
+    "Levitt & March 1988 är struken ur litteraturlistan, eftersom den inte citerades i någon text. Inga regler ändrades."
+   ]
+  },
   {
    "version": "prototyp v0.18",
    "datum": "2026-12-08",
