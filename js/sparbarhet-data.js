@@ -607,7 +607,8 @@ window.SPAR = {
    "datum": "2026-12-08",
    "text": [
     "Skyddad tid som villkor i Shift: innan trimförsöken börjar bestämmer ledningen hur många timmar i veckan som är skyddade och vad som händer när leveransen släpar. Ny regel SHI-12.",
-    "Första tecknet på värde i Learning Direction Canvas: för varje lärandefråga bestämmer gruppen vad som räknas som det första tecknet på värde och när det rimligen kan synas, och i kursavläsningen bedöms om det har synts. Ny regel SHI-13."
+    "Första tecknet på värde i Learning Direction Canvas: för varje lärandefråga bestämmer gruppen vad som räknas som det första tecknet på värde och när det rimligen kan synas, och i kursavläsningen bedöms om det har synts. Ny regel SHI-13.",
+    "Om metoden och flödesbilden beskriver den skyddade tiden och det första tecknet på värde."
    ]
   },
   {

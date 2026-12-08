@@ -69,7 +69,7 @@ window.INFO = {
      "Metoden har tre faser som tillsammans bildar en lärandekurva genom organisationen, från omvärld till människa.",
      "Sense: vad håller på att förändras? Med Collision Compass identifieras framtidskollisioner, där omvärldens tryck möter verksamhetens bärande antaganden.",
      "See: vad betyder det för oss? En självskattning av mottagningsförmåga och agency visar hur redo organisationen är att ta emot förändringen, och vad som håller tillbaka.",
-     "Shift: vad gör vi nu? Ledningen sätter en riktning för lärandet, och medarbetare gör små trimförsök som följs upp och leder till nästa lilla försök.",
+     "Shift: vad gör vi nu? Ledningen sätter en riktning för lärandet, skyddar tid för försöken och bestämmer i förväg vad som är det första tecknet på värde. Medarbetare gör små trimförsök som följs upp och leder till nästa lilla försök.",
      "Utvalda tillämpningar använder framtiderna från Sense för en särskild fråga, till exempel värdet på en fastighet. De ligger vid sidan av huvudspåret, och resultatet följer med till See, Shift och slutrapporten.",
      "Faserna kan göras var för sig eller i följd. Görs alla tre väger slutrapporten samman omvärldens tryck, organisationens förmåga och den rörelse som har kommit igång."
    ] },
