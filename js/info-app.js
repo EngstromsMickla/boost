@@ -13,10 +13,26 @@
     });
     return h + '</dl><p class="muted small" id="ingen" hidden>Inget begrepp matchar sökningen.</p>';
   }
+  function flodeHTML() {
+    var F = I.om.flode; if (!F) return '';
+    function steg(l) { return '<ol class="fl-steg">' + l.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>'; }
+    var h = '<figure class="flode" aria-label="' + esc(F.rubrik) + '"><figcaption class="eyebrow">' + esc(F.rubrik) + '</figcaption><div class="fl-rad">';
+    F.faser.forEach(function (f, i) {
+      if (i) h += '<div class="fl-pil" aria-hidden="true"></div>';
+      h += '<div class="fl-fas"><div class="fl-namn"><span class="fl-nr">0' + (i + 1) + '</span> ' + esc(f.namn) + '</div><div class="fl-fraga">' + esc(f.fraga) + '</div>' + steg(f.steg);
+      if (f.loop) h += '<div class="fl-loop"><div class="fl-loop-rubrik">' + esc(f.loop.rubrik) + '</div><div class="fl-loop-steg">' + f.loop.steg.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('<i aria-hidden="true">→</i>') + '<i class="fl-ater" aria-hidden="true">↺</i></div><div class="fl-loop-not">' + esc(f.loop.not) + '</div></div>';
+      if (f.efter) h += steg([f.efter]);
+      h += '<div class="fl-lamnar"><span>Lämnar vidare</span>' + esc(f.lamnar) + '</div>';
+      if (i === 0 && F.sido) h += '<div class="fl-sido"><b>' + esc(F.sido.namn) + '</b> ' + esc(F.sido.text) + '</div>';
+      h += '</div>';
+    });
+    h += '</div><div class="fl-slutpil" aria-hidden="true"></div><div class="fl-slut"><b>' + esc(F.slut.namn) + '</b> ' + esc(F.slut.text) + '</div><p class="fl-not">' + esc(F.not) + '</p></figure>';
+    return h;
+  }
   function om() {
     var O = I.om, k = O.kontakt;
     var h = '<div class="eyebrow">' + esc(I.verktyg) + '</div><h1>' + esc(O.rubrik) + '</h1><p class="lead">' + esc(O.ingress) + '</p><p><a class="btn" href="../teori/">' + esc(I.lankTeori) + ' →</a></p>';
-    O.avsnitt.forEach(function (a) { h += '<h2 class="section">' + esc(a.rubrik) + '</h2>' + a.text.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join(''); });
+    O.avsnitt.forEach(function (a) { h += '<h2 class="section">' + esc(a.rubrik) + '</h2>' + a.text.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + (a.figur === 'flode' ? flodeHTML() : ''); });
     h += '<div class="card contact"><h3 style="margin-top:0">' + esc(O.kontaktRubrik) + '</h3><p style="margin:0">' + esc(k.namn) + '<br>E-post: <a href="mailto:' + esc(k.epost) + '">' + esc(k.epost) + '</a><br>Mobil: <a href="tel:' + esc(k.telefon.replace(/\s/g, '')) + '">' + esc(k.telefon) + '</a></p></div>';
     h += '<p><a class="btn ghost" href="../teori/">' + esc(I.lankTeori) + ': vetenskaplig grund och litteraturlista →</a></p>';
     h += '<p><a class="btn ghost" href="../sparbarhet/">' + esc(I.lankSpar) + ': regler, texter och källor att kontrollera →</a></p>';

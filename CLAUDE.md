@@ -123,6 +123,15 @@ LCA v2 bygger på Mats Freds forskning (Fred & Mukhtar-Landgren 2022): när exte
 - **Kunskapsföretag bortom timmen** (`kunskapsforetag`, Dans namnval, byggd 2026-10-11): timdebiterande, lönetunga kunskapsföretag (konsulter, arkitekter, ingenjörer, jurister, revisorer, byråer). Tretton bärande delar med ett bärande antagande var, bland dem styrning och incitament (Leonard-Barton 1992: styrsystem som kärnstelhet). Innovationskraft är inte en egen del (Dans beslut); den bedöms i See, och inlåsningen fångas av framgångsfällorna. Litteratur: Maister 1993; von Nordenflycht 2010; Dell'Acqua m.fl. 2023; Susskind & Susskind 2015; Christensen m.fl. 2013; Nissen 2018; Flynn & Kowalkiewicz 2018; Tafti 2024; Tafti m.fl. 2022 och 2024; Hinterhuber 2008; Vargo & Lusch 2004; Brynjolfsson m.fl. 2025 (två); Beane 2019; Muench m.fl. 2022. Sense-utmaningen "Kunskapsföretagets affärsmodell" med fem nya exempel.
 - Digital infrastruktur: uppkopplingen har stöd (Ahlfeldt, Koutroumpis & Valletti 2017); digitala tjänster (lås, bokning, sensorer) är nyare, underlaget mest branschrapporter, och faktorn är starkt scenarioberoende.
 
+## Litteraturgranskning (prototyp v0.17, 2026-12-08)
+- Princip (Dans beslut): varje källa i litteraturlistan ska finnas i fulltext i Dans mapp Litteratur (LCA v2.0). Böcker som inte finns där ersätts med tidskriftsartiklar. Undantag: Christensen 1997 och Nissen 2018 (med Flynn & Kowalkiewicz) står i Dans hylla.
+- Ersättningar: Argyris 1976 (för Argyris & Schön 1978), Baum 1994 och Pourebrahimi m.fl. 2020 (för Baum 1991), de Neufville, Scholtes & Wang 2006 (för Geltner & de Neufville 2018), Godet 2000 (för Vester 2007 och Godet 1994), Kanter 1979 och Maynard, Gilson & Mathieu 2012 (för Kanter 1977), Osterwalder, Pigneur & Tucci 2005 (för Osterwalder & Pigneur 2010), Schoemaker 1995 och Phadnis m.fl. 2015 (för van der Heijden 2005, vindtunneln), Thomke 1998 (för Thomke 2003), Walker, Rahman & Cave 2001 och Walker, Haasnoot & Kwakkel 2013 (för Dewar 2002, bärande antaganden), Wright, Bradfield & Cairns 2013 (för Ramírez & Wilkinson 2016) och Berwick, James & Coye 2003 (för Solberg m.fl. 1997). Lempert m.fl. 2006 tillagd. Strukna: Appelbaum m.fl. 2000, Maister 1993, Susskind & Susskind 2015. Blumberg & Pringle 1982 återges via Marín-García & Martínez Tomás 2016.
+- Dell'Acqua m.fl. är den publicerade artikeln (Organization Science 37(2), 2026). ISO 56002 anges som SS-EN ISO 56002:2021 (ISO 56002:2019).
+- Nya källor ska läggas i mappen Litteratur innan de citeras.
+
+## Flödesbilden i Om metoden (prototyp v0.17)
+- Under Upplägg visas en bild av aktivitetsflödet: de tre faserna med sina steg, vad varje fas lämnar vidare, lärperiodens slinga i Shift, Utvalda tillämpningar som avstickare och slutrapporten. Texterna ligger i `om.flode` i `js/info.js`, koden i `flodeHTML` i `js/info-app.js`, formen i slutet av `css/style.css`. Ändras stegen i en modul ska bilden ändras i samma omgång.
+
 ## Fast rapportmall (alla moduler och slutrapporten)
 - Varje rapport börjar med **Sammanfattning**, **Analys** och **Förslag**, därefter rubriken **Detaljer**. Mallen finns i `LCA.reportBlock` och `LCA.reportPDF` i `js/lca.js`.
 

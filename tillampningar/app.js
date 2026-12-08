@@ -51,7 +51,7 @@
     });
   }
   /* Nuläge (valfritt per fall): hur stark delen är i dag. Starkt i dag men försvagat i minst två framtider
-     pekas ut som en fälla (Christensen 1997; Leonard-Barton 1992) eller inkuransrisk (Baum 1991). */
+     pekas ut som en fälla (Christensen 1997; Leonard-Barton 1992) eller inkuransrisk (Baum 1994). */
   function idag(id) { var v = fd(id).idag; return typeof v === 'number' ? v : null; }
   function fallor() { return F.nulage ? stat().filter(function (s) { return idag(s.f.id) === 2 && s.neg.length >= 2; }) : []; }
   function robusta() { return state.syntes.robusta.split('\n').map(function (x) { return x.trim(); }).filter(Boolean); }

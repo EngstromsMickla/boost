@@ -632,3 +632,41 @@ h2.details-head { border-top: 2px solid var(--ink); }
 .chart-a { font-size: 15px; margin: 0 0 6px; }
 .chart-key { margin: 0 0 18px; }
 .route li:has(+ li.side)::before { background: repeating-linear-gradient(90deg, #c9c9c5 0 5px, transparent 5px 9px); }
+
+/* Flödet genom metoden (Om metoden, v0.17) */
+.flode { margin: 18px 0 26px; }
+.flode figcaption { margin-bottom: 10px; }
+.fl-rad { display: grid; grid-template-columns: 1fr 22px 1fr 22px 1fr; align-items: stretch; }
+.fl-fas { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 14px 12px; display: flex; flex-direction: column; font-size: 14.5px; line-height: 1.4; }
+.fl-namn { font-family: var(--serif); font-weight: 700; font-size: 20px; }
+.fl-nr { font-family: var(--mono); font-weight: 500; font-size: 13px; color: var(--muted); margin-right: 2px; }
+.fl-fraga { color: var(--muted); margin: 2px 0 10px; }
+.fl-steg { margin: 0 0 8px; padding: 0; list-style: none; counter-reset: none; }
+.fl-steg li { position: relative; padding: 3px 0 3px 14px; border-left: 2px solid var(--ink); margin-left: 4px; }
+.fl-steg li::before { content: ""; position: absolute; left: -6px; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: var(--card); border: 2px solid var(--ink); }
+.fl-loop { border: 1.5px dashed var(--ink); border-radius: var(--r); padding: 8px 10px; margin: 2px 0 8px 4px; }
+.fl-loop-rubrik { font-weight: 600; margin-bottom: 4px; }
+.fl-loop-steg { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.fl-loop-steg span { background: var(--accent-soft); padding: 1px 6px; border-radius: var(--r); }
+.fl-loop-steg i { font-style: normal; color: var(--muted); }
+.fl-loop-steg .fl-ater { font-size: 18px; color: var(--ink); }
+.fl-loop-not { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.fl-lamnar { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); }
+.fl-lamnar span { display: block; font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.fl-sido { margin-top: 10px; border: 1.5px dashed var(--line); border-radius: var(--r); padding: 8px 10px; font-size: 13.5px; color: var(--muted); }
+.fl-sido b { color: var(--ink); display: block; }
+.fl-pil { position: relative; }
+.fl-pil::after { content: ""; position: absolute; top: 50%; left: 4px; right: 4px; height: 2px; background: var(--ink); }
+.fl-pil::before { content: ""; position: absolute; top: calc(50% - 5px); right: 2px; border: 6px solid transparent; border-left: 8px solid var(--ink); border-right: 0; }
+.fl-slutpil { height: 22px; position: relative; }
+.fl-slutpil::after { content: ""; position: absolute; left: 50%; top: 2px; bottom: 6px; width: 2px; background: var(--ink); }
+.fl-slutpil::before { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border: 6px solid transparent; border-top: 8px solid var(--ink); border-bottom: 0; }
+.fl-slut { background: var(--stage); color: #fff; border-radius: var(--r); padding: 12px 14px; font-size: 15px; }
+.fl-slut b { font-family: var(--serif); font-size: 18px; display: block; }
+.fl-not { color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+@media (max-width: 760px) {
+  .fl-rad { grid-template-columns: 1fr; }
+  .fl-pil { height: 26px; }
+  .fl-pil::after { top: 2px; bottom: 8px; left: 50%; right: auto; width: 2px; height: auto; }
+  .fl-pil::before { top: auto; bottom: 0; right: auto; left: calc(50% - 5px); border: 6px solid transparent; border-top: 8px solid var(--ink); border-bottom: 0; }
+}
