@@ -115,6 +115,11 @@
   var DL = {
     regler: function () { return ['lca-regler-' + vfil + '.csv', csv(['ID', 'Modul', 'Steg', 'Regel', 'Parametrar', 'Grund', 'Typ av grund', 'Var i koden'], S.regler.map(function (r) { return [r.id, r.modul, r.steg, r.regel, r.param, r.grund, r.typ, r.kod]; }))]; },
     texter: function () { return ['lca-texter-' + vfil + '.csv', csv(['Modul', 'Del', 'Visas när', 'Text', 'Källa eller grund', 'Sökväg i innehållsfilen'], TX)]; },
+    mall: function () {
+      var rows = S.regler.map(function (r) { return ['Regel', r.id, r.regel, r.grund, r.typ, '', '', '']; });
+      for (var i = 0; i < 10; i++) rows.push(['', '', '', '', '', '', '', '']);
+      return ['lca-kontrollmall-' + vfil + '.csv', csv(['Vad du kontrollerar (regel, mening eller källa)', 'Regel-ID', 'Regel eller mening', 'Källa eller grund', 'Typ av grund', 'Bär källan påståendet? (' + S.kontroll.bar.join(', ') + ')', 'Gör verktyget det regeln säger? (' + S.kontroll.bar.join(', ') + ', ej prövat)', 'Kommentar'], rows)];
+    },
     litteratur: function () { return ['lca-litteratur-' + vfil + '.csv', csv(['Referens', 'Vad den bär i verktygen', 'Sök källan'], LIT)]; }
   };
 
@@ -125,7 +130,14 @@
     var moduler = []; TX.forEach(function (r) { if (moduler.indexOf(r[0]) < 0) moduler.push(r[0]); });
     var h = '<div class="eyebrow">' + esc(I.verktyg) + ' · <a href="../om/">' + esc(I.lankOm) + '</a></div><h1>' + esc(S.rubrik) + '</h1><p class="lead">' + esc(S.ingress) + '</p>';
     h += '<div class="card spar-om"><p style="margin:0 0 6px"><b>' + esc(S.upphov) + '</b></p><p style="margin:0">' + esc(S.granskning) + '</p><p class="small muted" style="margin:8px 0 0">Version: ' + esc(version) + '. Texterna och reglerna nedan gäller den versionen.</p></div>';
-    h += '<nav class="toc card tight"><b>Innehåll</b><ol><li><a href="#regler">Regler: från input till rekommendation</a></li><li><a href="#texter">Alla texter som verktygen kan visa</a></li><li><a href="#litteratur">Litteratur och vad den bär</a></li><li><a href="#logg">Ändringslogg</a></li></ol></nav>';
+    var Kt = S.kontroll;
+    if (Kt) {
+      h += '<section class="kontroll" id="kontroll"><h2 class="section">' + esc(Kt.rubrik) + '</h2><p>' + esc(Kt.ingress) + '</p><div class="kontroll-vagar">' +
+        Kt.vagar.map(function (v, i) { return '<div class="card tight kontroll-vag"><div class="eyebrow">Väg ' + (i + 1) + ' · ' + esc(v.tid) + '</div><h3>' + esc(v.rubrik) + '</h3><ol>' + v.steg.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol></div>'; }).join('') +
+        '</div><div class="card tight kontroll-fragor"><h3>' + esc(Kt.fragorRubrik) + '</h3><ol>' + Kt.fragor.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol></div>' +
+        '<div class="kontroll-mall"><h3>' + esc(Kt.mallRubrik) + '</h3><p class="small">' + esc(Kt.mall) + '</p><button class="btn" data-ladda="mall">' + esc(Kt.mallKnapp) + '</button></div></section>';
+    }
+    h += '<nav class="toc card tight"><b>Innehåll</b><ol><li><a href="#kontroll">Kontrollera metoden</a></li><li><a href="#regler">Regler: från input till rekommendation</a></li><li><a href="#texter">Alla texter som verktygen kan visa</a></li><li><a href="#litteratur">Litteratur och vad den bär</a></li><li><a href="#logg">Ändringslogg</a></li></ol></nav>';
 
     h += '<h2 class="section" id="regler">Regler: från input till rekommendation</h2><p>Varje regel avgör vilken text eller vilket förslag som visas för en viss input. Gruppen kan alltid ändra verktygets förslag. Typ av grund:</p><ul class="small">' +
       Object.keys(S.typer).map(function (k) { return '<li><b>' + esc(k) + '.</b> ' + esc(S.typer[k]) + '</li>'; }).join('') + '</ul><p>' + laddKnapp('regler', S.regler.length) + '</p>';

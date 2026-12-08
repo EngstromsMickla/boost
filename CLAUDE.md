@@ -132,6 +132,9 @@ LCA v2 bygger på Mats Freds forskning (Fred & Mukhtar-Landgren 2022): när exte
 ## Flödesbilden i Om metoden (prototyp v0.17)
 - Under Upplägg visas en bild av aktivitetsflödet: de tre faserna med sina steg, vad varje fas lämnar vidare, lärperiodens slinga i Shift, Utvalda tillämpningar som avstickare och slutrapporten. Texterna ligger i `om.flode` i `js/info.js`, koden i `flodeHTML` i `js/info-app.js`, formen i slutet av `css/style.css`. Ändras stegen i en modul ska bilden ändras i samma omgång.
 
+## Kontrollera metoden (prototyp v0.18, 2026-12-08)
+- Överst på Spårbarhet (`#kontroll`): tre vägar för utomstående (Dans beslut): följ en rekommendation bakåt (10 minuter), stickprov på tre regler (30 minuter), granska helheten (några dagar). Den fullständiga granskningen görs med Dans LCA granskningsguide.docx och arbetsboken, som beställs av upphovsmannen; de publiceras inte och behöver uppdateras till aktuell version innan de lämnas ut. Tre frågor och en kontrollmall (CSV med alla regler och tomma rader). Texterna i `kontroll` i `js/sparbarhet-data.js`; exemplen i stickprovet (SEE-8, SEN-4, SEE-3) ska ändras om reglerna byter ID.
+
 ## Fast rapportmall (alla moduler och slutrapporten)
 - Varje rapport börjar med **Sammanfattning**, **Analys** och **Förslag**, därefter rubriken **Detaljer**. Mallen finns i `LCA.reportBlock` och `LCA.reportPDF` i `js/lca.js`.
 

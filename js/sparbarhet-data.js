@@ -4,6 +4,40 @@ window.SPAR = {
  "ingress": "Här kan vem som helst kontrollera hur verktygen tar fram sina rekommendationer: vilka regler som avgör vad som visas, alla texter som kan visas och när, och vilka källor de bygger på. Texterna och litteraturen byggs direkt ur samma innehållsfiler som verktygen använder, så de stämmer alltid med den publicerade versionen. Reglerna är beskrivna för hand utifrån koden och uppdateras när koden ändras.",
  "upphov": "Verktygen är utvecklade av Dan Engström, och digitaliserade med stöd av Claude Opus 5.5.",
  "granskning": "Granskat av upphovsmannen. Ytterligare detaljgranskning pågår.",
+ "kontroll": {
+  "rubrik": "Kontrollera metoden",
+  "ingress": "Du behöver inte läsa allt för att kontrollera verktygen. Välj en av tre vägar efter hur mycket tid du har. De två första kan vem som helst göra; den tredje är för den som vill granska allt.",
+  "vagar": [
+   { "rubrik": "Följ en rekommendation bakåt", "tid": "Cirka 10 minuter", "steg": [
+    "Välj en mening i en rapport eller på en skärm i verktyget, till exempel ett förslag i See.",
+    "Kopiera några ord ur meningen och sök på dem under Alla texter längre ner. Där står när texten visas och vilken regel som styr den.",
+    "Slå upp regeln under Regler. Där står vad den vilar på: forskning, en princip eller ett designval.",
+    "Vilar regeln på forskning, slå upp källan under Litteratur och läs vad den bär. Länken Sök källan leder till artikeln."
+   ] },
+   { "rubrik": "Gör ett stickprov", "tid": "Cirka 30 minuter", "steg": [
+    "Välj tre regler: en som bygger på forskning, ett designval och en gräns. Till exempel SEE-8 (mandatglapp), SEN-4 (fem trender till påverkansmatrisen) och SEE-3 (profilens form).",
+    "Läs för forskningsregeln det avsnitt i källan som regeln bygger på. Säger källan det som regeln påstår, och inte mer?",
+    "Pröva för designvalet om motiveringen är rimlig. Designvalen är uppräknade i Teoriplattformen under Gränser och skalsteg.",
+    "Pröva för gränsen om den följer principerna steg mellan nivåer och ett helt skalsteg.",
+    "Skriv ner vad du fann i kontrollmallen."
+   ] },
+   { "rubrik": "Granska helheten", "tid": "Några dagar", "steg": [
+    "Ladda ner reglerna, texterna och litteraturen som CSV.",
+    "Läs avsnittet Gränser och skalsteg i Teoriplattformen.",
+    "Pröva alla regler och de källor som bär dem. För en fullständig granskning finns en granskningsguide med arbetsbok, som beskriver ordning, prioriteringar och checklistor. Den kan beställas av upphovsmannen."
+   ] }
+  ],
+  "fragorRubrik": "Tre frågor att ha med sig",
+  "fragor": [
+   "Skiljer verktyget mellan det som kommer från forskningen och det som är omdöme? Varje regel är märkt med sin typ av grund.",
+   "Bär källan påståendet? En källa kan vara relevant men säga mindre än texten.",
+   "Gör verktyget det som regeln säger? Den frågan kräver att man läser koden, och länken Var i koden leder dit. Den är frivillig."
+  ],
+  "mallRubrik": "Kontrollmall",
+  "mall": "En tabell med alla regler, där du fyller i vad du har kontrollerat och vad du fann. Tomma rader längst ner är till för meningar och källor som du följer bakåt. Skicka gärna tillbaka den till dan@mickla.se.",
+  "mallKnapp": "Ladda ner kontrollmallen som CSV",
+  "bar": ["ja", "delvis", "nej"]
+ },
  "typer": {
   "Forskning": "En källa i litteraturlistan stöder regeln eller den princip som gränsen följer.",
   "Princip i Teoriplattformen": "Gränsen följer skalans etiketter.",
@@ -549,6 +583,13 @@ window.SPAR = {
   "Vera": "Förmågan strategiskt ledarskap för förnyelse (See)"
  },
  "logg": [
+  {
+   "version": "prototyp v0.18",
+   "datum": "2026-12-08",
+   "text": [
+    "Ny del överst på Spårbarhet: Kontrollera metoden, med tre vägar (följ en rekommendation bakåt, gör ett stickprov, granska helheten), tre frågor att ha med sig och en kontrollmall att ladda ner. Länkad från Om metoden och Teoriplattformen. Inga regler ändrades."
+   ]
+  },
   {
    "version": "prototyp v0.17",
    "datum": "2026-12-08",

@@ -1,6 +1,6 @@
 // Innehållsfil för sidorna Begrepp och Om metoden. Texter kan redigeras här utan att röra koden.
 window.INFO = {
- "version": "prototyp v0.17",
+ "version": "prototyp v0.18",
  "verktyg": "Dialogverktyg — Learning Curve Approach",
  "upphov": "© Engströms Mickla AB 2026. Utvecklat i samverkan med Smart Built Environment, delfinansierat av Formas.",
  "lankBegrepp": "Begrepp",
@@ -81,7 +81,7 @@ window.INFO = {
    { "rubrik": "Hur verktygen är gjorda", "text": [
      "Verktygen är utvecklade av Dan Engström, och digitaliserade med stöd av Claude Opus 5.5.",
      "Granskat av upphovsmannen. Ytterligare detaljgranskning pågår.",
-     "På sidan Spårbarhet kan vem som helst kontrollera hur verktygen tar fram sina rekommendationer: reglerna, alla texter som kan visas och när, och vilka källor de bygger på. Allt går att ladda ner."
+     "På sidan Spårbarhet kan vem som helst kontrollera hur verktygen tar fram sina rekommendationer: reglerna, alla texter som kan visas och när, och vilka källor de bygger på. Allt går att ladda ner. Där finns också tre vägar för den som vill kontrollera metoden: att följa en rekommendation bakåt, att göra ett stickprov och att granska helheten, med en kontrollmall att fylla i."
     ] },
    { "rubrik": "Upphovsman", "text": [
      "The Learning Curve Approach är utvecklad av Dan Engström, Engströms Mickla AB. Insikterna bakom metoden kommer ur tre decennier av arbete med verksamhetsutveckling, forskning och innovation, i företag, akademi och idéburna verksamheter. Metoden har prövats och förfinats i forsknings- och utvecklingsprojekt, utbildningar och workshoppar."
@@ -104,6 +104,7 @@ window.INFO = {
  },
  "lankTeori": "Teoriplattform",
  "lankSpar": "Spårbarhet",
+ "lankKontroll": "Kontrollera metoden: tre vägar, från tio minuter till en fullständig granskning",
  "teori": {
   "rubrik": "Teoriplattform",
   "ingress": "Den vetenskapliga grunden för Learning Curve Approach och verktygen: vilka forskningsfält metoden bygger på, hur de hänger ihop, vad de betyder för hur verktygen är utformade, och var verktygen bygger på omdömen som är avvägda utifrån forskningen.",
