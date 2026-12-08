@@ -221,6 +221,7 @@ window.CONTENT = {
     "Vad gjorde ert svagaste axel med spelet, och känner ni igen det?"
    ]
   },
+  "egenSida": "Spelet finns också på en egen sida, där ni kan spela flera rundor med den axel ni väljer själva",
   "spelaIgen": "Spela igen",
   "spelaFranOversikt": "Spela Förmågefällan",
   "klar": "Spelet är spelat",

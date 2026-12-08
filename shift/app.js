@@ -401,7 +401,7 @@
     h += '<div class="card"><h3 style="margin-top:0">' + esc(SP.axelRubrik) + '</h3><p class="small muted">' + esc(forslag ? (see() ? SP.axelFran.see : SP.axelFran.egen) + ' ' + lc(SP.axlar[forslag].namn) + '.' : SP.axelFran.ingen) + '</p>' +
       seg('data-spax', function (k) { return AX[k]; }, AX.map(function (a) { return SP.axlar[a].namn; }), ax) + (ax ? '<p class="small" style="margin:6px 0 0">' + esc(SP.axlar[ax].text) + '</p>' : '') + '</div>';
     h += '<p class="note small">' + esc(SP.varning) + '</p>';
-    h += '<div class="actions"><button class="btn" data-act="spelstart"' + (ax ? '' : ' disabled') + '>' + esc(SP.starta) + ' →</button></div><p class="small muted">' + esc(SP.hoppaText) + '</p>';
+    h += '<div class="actions"><button class="btn" data-act="spelstart"' + (ax ? '' : ' disabled') + '>' + esc(SP.starta) + ' →</button></div><p class="small muted">' + esc(SP.hoppaText) + '</p>' + (SP.egenSida ? '<p class="small"><a href="../formagefallan/" target="_blank" rel="noopener">' + esc(SP.egenSida) + ' →</a></p>' : '');
     return h;
   }
   function renderSpelVecka() {

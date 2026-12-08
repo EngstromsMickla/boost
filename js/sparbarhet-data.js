@@ -379,7 +379,7 @@ window.SPAR = {
    "id": "SHI-8",
    "modul": "Shift",
    "steg": "Spel (Förmågefällan)",
-   "regel": "Spelet är frivilligt och kommer före Learning Direction Canvas. Det spelas med den axel som oftast är svagast bland behoven från See eller underlaget (vid lika den som gäller det första behovet); gruppen kan byta. Åtta veckor med samma händelser för alla, utom vecka 6 som beror på axeln.",
+   "regel": "Spelet är frivilligt och kommer före Learning Direction Canvas. Det spelas med den axel som oftast är svagast bland behoven från See eller underlaget (vid lika den som gäller det första behovet); gruppen kan byta. Åtta veckor med samma händelser för alla, utom vecka 6 som beror på axeln. På den egna sidan (formagefallan/) väljer man axel och tryck själv och kan spela flera rundor; samma modell och texter.",
    "param": "8 veckor; 0, 4, 8 eller 12 timmar förbättringstid; högst ett kort per vecka",
    "grund": "Repenning & Sterman 2001; 2002; Sterman 1989; Michie m.fl. 2011",
    "typ": "Forskning",
@@ -586,7 +586,8 @@ window.SPAR = {
    "version": "prototyp v0.19",
    "datum": "2026-12-08",
    "text": [
-    "Levitt & March 1988 är struken ur litteraturlistan, eftersom den inte citerades i någon text. Inga regler ändrades."
+    "Förmågefällan har en egen sida, formagefallan/, med länk från startsidan och från spelet i Shift. Där väljer man själv sin svagaste axel och trycket utifrån, och kan spela så många rundor man vill; rundorna sparas i webbläsaren och kan jämföras. Samma modell och texter som i Shift. Regel SHI-8 är kompletterad.",
+    "Levitt & March 1988 är struken ur litteraturlistan, eftersom den inte citerades i någon text."
    ]
   },
   {

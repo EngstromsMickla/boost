@@ -20,13 +20,22 @@ window.CONTENT = {
   "webm": "video/intro.webm?v=4",
   "affisch": "video/intro-poster.jpg?v=4"
  },
- "spel": {
-  "etikett": "Ett litet spel",
-  "rubrik": "Svansen",
-  "text": "Sextio sekunder om varför det inte räcker att några i organisationen lär sig. Huvudet lär sig nya knep, och hela kroppen ska hänga med.",
-  "knapp": "Spela Svansen",
-  "lank": "svansen/"
- },
+ "spel": [
+  {
+   "etikett": "Ett litet spel",
+   "rubrik": "Svansen",
+   "text": "Sextio sekunder om varför det inte räcker att några i organisationen lär sig. Huvudet lär sig nya knep, och hela kroppen ska hänga med.",
+   "knapp": "Spela Svansen",
+   "lank": "svansen/"
+  },
+  {
+   "etikett": "Ett spel och en simulering",
+   "rubrik": "Förmågefällan",
+   "text": "Åtta veckor där leveransen trycker på och förbättringstiden ska räcka till. Välj er svagaste axel, spela så många rundor ni vill och se om mönstret ändras.",
+   "knapp": "Spela Förmågefällan",
+   "lank": "formagefallan/"
+  }
+ ],
  "perspektiv": {
   "rubrik": "Det är mottagaren som avgör",
   "text": [

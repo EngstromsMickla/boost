@@ -8,11 +8,12 @@
   /* ---------- texter ur innehållsfilerna ---------- */
   var BAND = ['steg 1 (nivå 0 till 0,5)', 'steg 2 (nivå 1 till 1,5)', 'steg 3 (nivå 2 till 2,5)', 'steg 4 (nivå 3 till 4)'];
   var BESLUT = ['Ja', 'Fortsätt', 'Utred', 'Vänta', 'Nej'];
-  var MODUL = { see: 'See', sense: 'Sense', shift: 'Shift', slut: 'Slutsidan', till: 'Tillämpningar', start: 'Startsidan', info: 'Om metoden' };
+  var MODUL = { see: 'See', sense: 'Sense', shift: 'Shift', slut: 'Slutsidan', till: 'Tillämpningar', start: 'Startsidan', info: 'Om metoden', ff: 'Förmågefällan' };
   /* [mönster för sökväg, del, visas när, källa eller grund] */
   var MAP = [
     [/\.skedeIntro/, 'Om steget', 'Popup vid i-symbolen vid stegets rubrik', ''],
     [/\.vag\./, 'Vägvisning', 'Vägvisaren överst och knappen Nästa', ''],
+    [/^ff\./, 'Egen sida', 'Förmågefällan som egen sida (SHI-8)', 'Repenning & Sterman 2001; 2002'],
     [/^shift\.spel\.(handelser|kort|axlar)/, 'Spelets händelser, kort och axlar', 'Förmågefällan, varje vecka (SHI-8, SHI-9)', 'Repenning & Sterman 2002; Michie m.fl. 2011'],
     [/^shift\.spel\.vidSidan/, 'Vid sidan av', 'Förmågefällan, varje vecka (SHI-9)', 'Augsdorfer 2005; Criscuolo, Salter & Ter Wal 2014; Mainemelis 2010'],
     [/^shift\.spel\.(monster|avslojande|hypotes)/, 'Spelets mönster och hypotes', 'Förmågefällan efter vecka 8 (SHI-10, SHI-11)', 'Repenning & Sterman 2001; 2002'],
@@ -76,7 +77,7 @@
       });
       see.matchup.omdome.forEach(function (o, i) { rows.push(['See', 'Omdöme', 'Lärandeindex i ' + BAND[i] + ' (SEE-2)', o.namn + '. ' + o.text, 'Dawes 1979; OECD & JRC 2008; Pöppelbuß & Röglinger 2011', 'see.matchup.omdome[' + i + ']']); });
     }
-    ['see', 'sense', 'shift', 'slut', 'till', 'start', 'info'].forEach(function (m) {
+    ['see', 'sense', 'shift', 'ff', 'slut', 'till', 'start', 'info'].forEach(function (m) {
       if (!K[m]) return;
       var acc = []; walk(K[m], m, acc);
       acc.forEach(function (x) {

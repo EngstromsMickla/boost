@@ -1,0 +1,36 @@
+// Innehållsfil för Förmågefällan som egen sida. Spelets texter, händelser och kort ligger i C.spel i shift/content.js, så att spelet är detsamma här och i Shift.
+window.FFC = {
+ "version": "prototyp v0.19",
+ "verktyg": "Dialogverktyg — Learning Curve Approach",
+ "upphov": "© Engströms Mickla AB 2026. Utvecklat i samverkan med Smart Built Environment, delfinansierat av Formas.",
+ "eyebrow": "Ett spel om förmågefällan",
+ "ingress": "Spela så många rundor ni vill, med den axel som håller tillbaka hos er. Byt axel eller tryck och se om mönstret blir ett annat.",
+ "axelRubrik": "Välj er svagaste axel",
+ "axelText": "Välj det som främst håller tillbaka hos er när något nytt ska tas emot. Har ni gjort See är det den axel som oftast var svagast. Vet ni inte, börja med den som känns mest bekant och spela sedan med en annan.",
+ "axelForklaring": {
+  "formaga": "Vi kan inte riktigt än: kunskapen eller arbetssättet saknas.",
+  "mandat": "Vi får inte riktigt: tiden, resurserna eller tillåtelsen saknas.",
+  "vilja": "Vi vill inte riktigt: nyttan syns inte, eller det känns inte angeläget."
+ },
+ "tryckRubrik": "Trycket utifrån",
+ "tryckText": "Vid högt tryck är efterfrågan på leveransen större varje vecka, som när omvärlden förändras snabbt.",
+ "tryckVal": ["Måttligt", "Högt"],
+ "igenSamma": "Spela igen med samma axel",
+ "nyAxel": "Välj en annan axel eller ett annat tryck",
+ "avbryt": "Avbryt rundan",
+ "avbrytFraga": "Rundan avbryts och sparas inte. Fortsätta?",
+ "rundorRubrik": "Era rundor",
+ "rundorText": "Rundorna sparas bara i den här webbläsaren. Jämför mönstren: blev det annorlunda när ni valde annorlunda?",
+ "runda": "Runda {n}",
+ "rundaRad": "{datum}. {axel}, {tryck} tryck.",
+ "visa": "Visa",
+ "dolj": "Dölj",
+ "rensa": "Rensa rundorna",
+ "rensaFraga": "Alla sparade rundor i den här webbläsaren tas bort. Fortsätta?",
+ "tillShiftRubrik": "Pröva hypotesen på riktigt",
+ "tillShiftText": "Spelet ger en hypotes, inte ett svar. I Shift prövar ni den i ett litet trimförsök i vardagen, och där kan spelet också inleda arbetet.",
+ "tillShift": "Till Shift",
+ "kopiera": "Kopiera hypotesen",
+ "kopierad": "Hypotesen är kopierad.",
+ "tryckOrd": { "lag": "måttligt", "hog": "högt" }
+};
