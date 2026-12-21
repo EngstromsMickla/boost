@@ -608,7 +608,8 @@ window.SPAR = {
    "text": [
     "Ny utvald tillämpning, Pröva ett förvärv, för mindre fastighetsbolag som vill växa: det köpet förutsätter prövas mot framtiderna från Sense, köpfällor pekas ut och det som due diligence måste klarlägga följer med i rapporten. En framsynsbaserad analys till stöd för due diligence, inte en ersättning.",
     "Ny utmaning i Sense, Förvärv av fastigheter, med tre nya exempel på trender från branschrapporter (driften, fastighetsmarknaden som delas, digital förvaltning för små fastighetsägare).",
-    "Regel TIL-2 omfattar köpfällor. Nytt begrepp: köpfälla. Nytt avsnitt i Teoriplattformen."
+    "Regel TIL-2 omfattar köpfällor. Nytt begrepp: köpfälla. Nytt avsnitt i Teoriplattformen.",
+    "PDF-rapporterna: ormen står längst upp till höger, och upphovsraden har en egen rad i sidfoten så att den inte krockar med sidnumret."
    ]
   },
   {
