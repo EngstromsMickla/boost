@@ -1,7 +1,7 @@
 // Innehållsfil för landningssidan. Texter kan redigeras här utan att röra koden.
 // Status per modul: "oppen" (länkas) eller "kommer" (visas som under utveckling).
 window.CONTENT = {
- "version": "prototyp v0.20",
+ "version": "prototyp v0.21",
  "fredLank": "https://www.researchgate.net/profile/Dalia-Mukhtar-Landgren/publication/366482837_Larande_genom_temporar_organisering_-_projekt_piloter_och_experiment_i_Malmo_stad/links/63a3341cc3c9bb1647fb905d/Laerande-genom-temporaer-organisering-projekt-piloter-och-experiment-i-Malmoe-stad.pdf",
  "upphov": "© Engströms Mickla AB 2026. Utvecklat i samverkan med Smart Built Environment, delfinansierat av Formas.",
  "eyebrow": "Smart Built Boost",
@@ -86,7 +86,8 @@ window.CONTENT = {
   "text": "Underlaget från Sense går också att använda för analys och strategi i en särskild fråga. En tillämpning bygger på framtiderna från Sense, ger en egen rapport och följer med i sparfilen till See, Shift och slutsidan.",
   "lista": [
    { "namn": "Fastighetens värdeutveckling", "text": "Hur påverkar framtiderna värdet på en fastighet? Värdefaktorer, bedömning i fyra framtider, robusta åtgärder och en samlad värdebedömning.", "lank": "tillampningar/?fall=fastighet" },
-   { "namn": "Kunskapsföretag bortom timmen", "text": "Hur står sig affärsmodellen i ett timdebiterande kunskapsföretag när AI frikopplar värde från tid? Bärande delar, framgångsfällor och robusta åtgärder.", "lank": "tillampningar/?fall=kunskapsforetag" }
+   { "namn": "Kunskapsföretag bortom timmen", "text": "Hur står sig affärsmodellen i ett timdebiterande kunskapsföretag när AI frikopplar värde från tid? Bärande delar, framgångsfällor och robusta åtgärder.", "lank": "tillampningar/?fall=kunskapsforetag" },
+   { "namn": "Pröva ett förvärv", "text": "Håller ett tänkt fastighetsköp i flera framtider? För mindre fastighetsbolag som vill växa. Det köpet förutsätter, köpfällor och vad due diligence måste klarlägga. Ett stöd till due diligence, inte en ersättning.", "lank": "tillampningar/?fall=forvarv" }
   ],
   "knapp": "Alla tillämpningar"
  },

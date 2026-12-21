@@ -509,7 +509,7 @@ window.SPAR = {
    "id": "TIL-2",
    "modul": "Tillämpningar",
    "steg": "Syntes",
-   "regel": "Fälla (framgångsfälla eller inkuransrisk) = faktor som är stark i dag och försvagas i minst två framtider.",
+   "regel": "Fälla (framgångsfälla, inkuransrisk eller köpfälla) = faktor som är stark i dag och försvagas i minst två framtider.",
    "param": "Stark i dag; minst 2 av 4",
    "grund": "Christensen 1997; Leonard-Barton 1992; Sydow, Schreyögg & Koch 2009; Baum 1994; Pourebrahimi m.fl. 2020",
    "typ": "Forskning",
@@ -572,9 +572,9 @@ window.SPAR = {
   "Weick": "Små vinster (SHI-5)",
   "Amabile": "Upplevda framsteg (SHI-5); första tecknet på värde (SHI-13)",
   "Berwick": "Mått för lärande (SHI-4)",
-  "Baum": "Inkuransrisk (Utvalda tillämpningar)",
+  "Baum": "Inkuransrisk och köpfälla (Utvalda tillämpningar)",
   "Pourebrahimi": "Inkuransens typer (Utvalda tillämpningar)",
-  "de Neufville": "Flexibilitet som realoption (Utvalda tillämpningar)",
+  "de Neufville": "Flexibilitet och förädlingsmöjligheter som realoption (Utvalda tillämpningar)",
   "Argote": "Lärandekurvor",
   "Edmondson": "Psykologisk trygghet, ledningens hinder",
   "Eriksson": "Projektbaserade organisationer (See)",
@@ -602,6 +602,15 @@ window.SPAR = {
   "Vera": "Förmågan strategiskt ledarskap för förnyelse (See)"
  },
  "logg": [
+  {
+   "version": "prototyp v0.21",
+   "datum": "2026-12-21",
+   "text": [
+    "Ny utvald tillämpning, Pröva ett förvärv, för mindre fastighetsbolag som vill växa: det köpet förutsätter prövas mot framtiderna från Sense, köpfällor pekas ut och det som due diligence måste klarlägga följer med i rapporten. En framsynsbaserad analys till stöd för due diligence, inte en ersättning.",
+    "Ny utmaning i Sense, Förvärv av fastigheter, med tre nya exempel på trender från branschrapporter (driften, fastighetsmarknaden som delas, digital förvaltning för små fastighetsägare).",
+    "Regel TIL-2 omfattar köpfällor. Nytt begrepp: köpfälla. Nytt avsnitt i Teoriplattformen."
+   ]
+  },
   {
    "version": "prototyp v0.20",
    "datum": "2026-12-08",

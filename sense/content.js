@@ -2,7 +2,7 @@
 // Strukturen bygger på Dans Collision Compass, generaliserad från fastighet till verksamhet.
 // Forskningsstöd per skede: se CLAUDE.md och Teoriplattformen (teori/).
 window.CONTENT = {
- "version": "prototyp v0.20",
+ "version": "prototyp v0.21",
  "titel": "Sense",
  "verktyg": "Dialogverktyg — Learning Curve Approach",
  "undertitel": "Collision Compass: var möter framtiden er verksamhet?",
@@ -66,6 +66,8 @@ window.CONTENT = {
   { "id": "social", "namn": "Social hållbarhet och trygghet", "omraden": ["socialt", "halsa", "mobilitet"] },
   { "id": "fastighet", "namn": "Fastigheters värde och användning", "omraden": ["flex", "hallbarhet", "ekonomi", "digital", "mobilitet"], "tillampning": "fastighet", "fragaMall": "Hur kan {lista} påverka värdet på fastigheten fram till {ar}?", "standard": "förändringar i omvärlden",
     "forstaExempel": { "flex": "Efterfrågan på kontorsytor förändras", "hallbarhet": "Klimatrisker prissätts", "ekonomi": "Fastighetsvärden blir känsligare för ränta och risk", "digital": "Uppkoppling och digitala tjänster tas för givna" } },
+  { "id": "forvarv", "namn": "Förvärv av fastigheter", "omraden": ["ekonomi", "hallbarhet", "demografi", "digital"], "tillampning": "forvarv", "fragaMall": "Hur kan {lista} påverka om ett köp av fastigheten håller fram till {ar}?", "standard": "förändringar i omvärlden",
+    "forstaExempel": { "ekonomi": "Fastighetsvärden blir känsligare för ränta och risk", "hallbarhet": "Energiprestanda skiljer ut byggnader som halkar efter", "demografi": "Nya behov av bostäder och service", "digital": "Digital förvaltning blir tillgänglig även för små fastighetsägare" } },
   { "id": "kunskap", "namn": "Kunskapsföretagets affärsmodell", "omraden": ["teknik", "digital", "demografi", "larande", "hallbarhet"], "tillampning": "kunskapsforetag", "fragaMall": "Hur kan {lista} påverka hur vi skapar och tar betalt för kundvärde fram till {ar}?", "standard": "AI och förändrade kundbehov",
     "forstaExempel": { "teknik": "Betalning för värde ersätter betalning för tid", "digital": "Kunskapsarbete frikopplas från arbetstid", "demografi": "Vägen in i yrket smalnar", "hallbarhet": "Den dubbla omställningen blir kundens huvudfråga" } },
   { "id": "samverkan", "namn": "Samverkan och industrialisering i värdekedjan", "omraden": ["teknik", "larande", "digital"] }
@@ -101,6 +103,7 @@ window.CONTENT = {
     { "signal": "Krav på informationsleveranser enligt standarder, BIM i förvaltning", "trend": "Information blir en leverans i sig" },
     { "signal": "Cyberattacker mot beställare och leverantörer", "trend": "Informationssäkerhet blir en affärsrisk" },
     { "signal": "Hyresgäster förväntar sig fiber, wifi, digitala lås och bokning", "trend": "Uppkoppling och digitala tjänster tas för givna" },
+    { "signal": "Färdiga tjänster för felanmälan, kommunikation med hyresgäster och dokumentation; AI i administration och drift", "trend": "Digital förvaltning blir tillgänglig även för små fastighetsägare" },
     { "signal": "AI gör utredning, analys och projektering på timmar i stället för veckor", "trend": "Kunskapsarbete frikopplas från arbetstid" }
   ] },
   { "id": "mobilitet", "namn": "Mobilitet och plats", "exempel": [
@@ -118,7 +121,9 @@ window.CONTENT = {
     { "signal": "Ränteoro, materialbrist, handelshinder, krigshot", "trend": "Resiliens blir viktigare än effektivitet" },
     { "signal": "Färre byggstarter, pressade marginaler", "trend": "Lönsamheten pressas i hela värdekedjan" },
     { "signal": "Gröna lån, hållbarhetskrav från banker och investerare", "trend": "Kapital styrs mot hållbara projekt" },
-    { "signal": "Högre räntor och avkastningskrav, nedskrivna fastighetsvärden", "trend": "Fastighetsvärden blir känsligare för ränta och risk" }
+    { "signal": "Högre räntor och avkastningskrav, nedskrivna fastighetsvärden", "trend": "Fastighetsvärden blir känsligare för ränta och risk" },
+    { "signal": "Högre kostnader för energi, elnät och vatten, långsam återhämtning av värdena", "trend": "Avkastningen avgörs av hur väl fastigheten sköts" },
+    { "signal": "Läge, standard, energiklass och klimatrisk skiljer allt mer på fastigheternas värde", "trend": "Fastighetsmarknaden delas i vinnare och förlorare" }
   ] },
   { "id": "socialt", "namn": "Sociala och kulturella värden", "exempel": [
     { "signal": "Krav på trygghet, platsidentitet och gemenskap", "trend": "Social hållbarhet blir en värdeskapare" },
